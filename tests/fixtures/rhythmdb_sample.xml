@@ -1,0 +1,89 @@
+<?xml version="1.0" standalone="yes"?>
+<rhythmdb version="2.0">
+  <entry type="iradio">
+    <title>Studio Brussel, Belgium</title>
+    <genre>Alternative</genre>
+    <artist></artist>
+    <album></album>
+    <location>http://icecast.vrtcdn.be/stubru-high.mp3</location>
+    <media-type>application/octet-stream</media-type>
+  </entry>
+  <entry type="song">
+    <title>Baby</title>
+    <genre>electronic</genre>
+    <artist>Four Tet</artist>
+    <album>Sixteen Oceans</album>
+    <location>file:///home/rjodouin/Music/Four%20Tet/Sixteen%20Oceans/Baby.mp3</location>
+    <first-seen>1781972226</first-seen>
+    <last-seen>1789070394</last-seen>
+    <rating>5</rating>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="song">
+    <title>Daughter</title>
+    <genre>Electronic</genre>
+    <artist>Four Tet</artist>
+    <album>New Energy</album>
+    <location>file:///home/rjodouin/Music/Four%20Tet/New%20Energy/Daughter.mp3</location>
+    <first-seen>1701814418</first-seen>
+    <last-seen>1789070394</last-seen>
+    <rating>5</rating>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="song">
+    <title>You Are Loved</title>
+    <genre>Electronic</genre>
+    <artist>Four Tet</artist>
+    <album>New Energy</album>
+    <location>file:///home/rjodouin/Music/Four%20Tet/New%20Energy/You%20Are%20Loved.mp3</location>
+    <first-seen>1701814418</first-seen>
+    <last-seen>1789070394</last-seen>
+    <rating>5</rating>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="song">
+    <title>Atlanta</title>
+    <genre>Alternative-Rock</genre>
+    <artist>Stone Temple Pilots</artist>
+    <album>No. 4</album>
+    <location>file:///home/rjodouin/Music/Stone%20Temple%20Pilots/No.%204/Atlanta.mp3</location>
+    <first-seen>1788033544</first-seen>
+    <last-seen>1789070394</last-seen>
+    <rating>5</rating>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="song">
+    <title>Spectre</title>
+    <genre>Unknown</genre>
+    <artist>Radiohead</artist>
+    <album>Spectre</album>
+    <location>file:///home/rjodouin/Music/Radiohead/Spectre.mp3</location>
+    <first-seen>1701815000</first-seen>
+    <last-seen>1789070394</last-seen>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="song">
+    <title>Bravest Face</title>
+    <genre>Progressive Rock</genre>
+    <artist>Rush</artist>
+    <album>Snakes &amp; Arrows</album>
+    <location>file:///home/rjodouin/Music/Rush/Snakes%20%26%20Arrows/Bravest%20Face.mp3</location>
+    <first-seen>1744666377</first-seen>
+    <last-seen>1788897411</last-seen>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="song">
+    <title>The Dancer</title>
+    <genre>rock</genre>
+    <artist>PJ Harvey</artist>
+    <album>To Bring You My Love</album>
+    <location>file:///home/rjodouin/Music/PJ%20Harvey/To%20Bring%20You%20My%20Love/The%20Dancer.mp3</location>
+    <first-seen>1701816000</first-seen>
+    <last-seen>1789070394</last-seen>
+    <media-type>audio/mpeg</media-type>
+  </entry>
+  <entry type="ignore">
+    <title>hidden file</title>
+    <location>file:///tmp/hidden.mp3</location>
+  </entry>
+</rhythmdb>

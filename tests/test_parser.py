@@ -1,0 +1,113 @@
+"""Tests for rbc.parser — natural-language command -> Intent."""
+from rbc.parser import Intent, parse
+
+
+def assert_intent(command, action, target=None, query="", artist=None):
+    i = parse(command)
+    assert i.action == action, f"{command!r} -> action {i.action!r}, want {action!r}"
+    assert i.target == target, f"{command!r} -> target {i.target!r}, want {target!r}"
+    assert i.query == query, f"{command!r} -> query {i.query!r}, want {query!r}"
+    assert i.artist == artist, f"{command!r} -> artist {i.artist!r}, want {artist!r}"
+    return i
+
+
+# --- transport commands -----------------------------------------------------
+
+def test_pause():
+    assert_intent("pause", "pause")
+    assert_intent("Pause", "pause")
+
+
+def test_resume():
+    assert_intent("resume", "resume")
+    assert_intent("play", "resume")  # bare "play" means resume
+
+
+def test_next_song():
+    assert_intent("next song", "next")
+    assert_intent("next", "next")
+
+
+def test_previous_song():
+    assert_intent("previous song", "previous")
+    assert_intent("previous", "previous")
+
+
+def test_stop_rhythmbox():
+    assert_intent("stop Rhythmbox", "quit")
+    assert_intent("quit", "quit")
+
+
+def test_refresh_database():
+    assert_intent("refresh Rhythmbox database", "refresh")
+
+
+# --- play variants ----------------------------------------------------------
+
+def test_play_genre_rock():
+    # "play rock" is the generic closest-match path; genre resolution happens
+    # in the matcher, so the parser yields a 'closest' target.
+    assert_intent("play rock", "play", "closest", "rock")
+
+
+def test_play_closest():
+    assert_intent("play something", "play", "closest", "something")
+    assert_intent("play greatest hits", "play", "closest", "greatest hits")
+
+
+def test_play_artist():
+    assert_intent(
+        "play something by Huey Lewis and the News",
+        "play", "artist", artist="Huey Lewis and the News",
+    )
+    assert_intent(
+        "play some music by Huey Lewis and the News",
+        "play", "artist", artist="Huey Lewis and the News",
+    )
+
+
+def test_play_song_by_artist():
+    assert_intent(
+        "play Feelin' Alright by Joe Cocker",
+        "play", "song_by_artist", "Feelin' Alright", "Joe Cocker",
+    )
+
+
+def test_play_album_by_artist():
+    assert_intent(
+        "play Greatist Hits album by Heart",
+        "play", "album_by_artist", "Greatist Hits", "Heart",
+    )
+
+
+def test_play_playlist():
+    assert_intent("play chill playlist", "play", "playlist", "chill")
+    assert_intent("play my playlist", "play", "playlist", "my")
+
+
+# --- shuffle variants -------------------------------------------------------
+
+def test_shuffle_closest():
+    assert_intent("shuffle Rock Classics", "shuffle", "closest", "Rock Classics")
+
+
+def test_shuffle_album_by_artist():
+    assert_intent(
+        "shuffle New Energy album by Four Tet",
+        "shuffle", "album_by_artist", "New Energy", "Four Tet",
+    )
+
+
+# --- edge cases -------------------------------------------------------------
+
+def test_by_split_uses_last_by():
+    # "by" in the song title must not confuse artist extraction.
+    assert_intent(
+        "play Take Me by the Hand by The Four Seasons",
+        "play", "song_by_artist", "Take Me by the Hand", "The Four Seasons",
+    )
+
+
+def test_intent_is_dataclass():
+    assert Intent("pause") == Intent("pause")
+    assert Intent("play", "closest", "rock") == Intent("play", "closest", "rock")

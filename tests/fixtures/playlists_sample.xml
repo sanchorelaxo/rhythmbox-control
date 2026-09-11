@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<rhythmdb-playlists>
+  <playlist name="Rock Classics" show-browser="false" type="static" sort-key="Track" sort-direction="0">
+    <location>file:///home/rjodouin/Music/Stone%20Temple%20Pilots/No.%204/Atlanta.mp3</location>
+    <location>file:///home/rjodouin/Music/Rush/Snakes%20%26%20Arrows/Bravest%20Face.mp3</location>
+  </playlist>
+  <playlist name="Four Tet" show-browser="false" type="automatic" sort-key="Artist" sort-direction="0">
+    <conjunction>
+      <equals prop="type">song</equals>
+      <subquery>
+        <conjunction>
+          <like prop="artist-folded">Four Tet</like>
+        </conjunction>
+      </subquery>
+    </conjunction>
+  </playlist>
+  <playlist name="Radiohead" show-browser="false" type="automatic" sort-key="Artist" sort-direction="0">
+    <conjunction>
+      <equals prop="type">song</equals>
+      <subquery>
+        <conjunction>
+          <like prop="artist-folded">Radiohead</like>
+        </conjunction>
+      </subquery>
+    </conjunction>
+  </playlist>
+  <playlist name="My Top Rated" show-browser="false" type="automatic" sort-key="Rating" sort-direction="1">
+    <conjunction>
+      <equals prop="type">song</equals>
+      <subquery>
+        <conjunction>
+          <greater prop="rating">4.000000</greater>
+        </conjunction>
+      </subquery>
+    </conjunction>
+  </playlist>
+  <playlist name="Recently Added" show-browser="false" type="automatic" sort-key="FirstSeen" sort-direction="1">
+    <conjunction>
+      <equals prop="type">song</equals>
+      <subquery>
+        <conjunction>
+          <current-time-within prop="first-seen">604800</current-time-within>
+        </conjunction>
+      </subquery>
+    </conjunction>
+  </playlist>
+  <playlist name="Play Queue" show-browser="false" type="queue"/>
+</rhythmdb-playlists>

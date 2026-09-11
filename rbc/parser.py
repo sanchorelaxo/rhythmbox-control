@@ -1,0 +1,100 @@
+"""Parse natural-language Rhythmbox commands into structured Intents.
+
+The parser is deliberately conservative: it recognizes a small, well-defined
+set of phrasings and falls back to a ``closest`` search for anything else.
+Matching *what* a ``closest`` query refers to (genre/artist/album/song) is the
+job of :mod:`rbc.matcher`, not the parser.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Intent:
+    """A parsed command.
+
+    Attributes:
+        action: transport action or one of ``play`` / ``shuffle`` / ``refresh``.
+        target: what ``query`` refers to (genre, artist, album, song, playlist,
+            closest, song_by_artist, album_by_artist) or ``None`` for transport
+            actions that carry no query.
+        query: primary search term (the thing to play/shuffle).
+        artist: artist filter for ``... by <artist>`` phrasings.
+    """
+
+    action: str
+    target: str | None = None
+    query: str = ""
+    artist: str | None = None
+
+
+# Words that, when placed between "play" and "by <artist>", mean "play the
+# artist" rather than "play a song literally titled <word>".
+_ARTIST_FILLERS = frozenset(
+    {"something", "some music", "some songs", "some tunes", "stuff", "music"}
+)
+
+
+def parse(command: str) -> Intent:
+    """Convert a natural-language command into an :class:`Intent`."""
+    cmd = command.strip()
+    low = cmd.lower()
+
+    # Transport commands (exact or prefix matches, checked before "play X").
+    if low in ("pause",):
+        return Intent("pause")
+    if low in ("resume", "play"):
+        return Intent("resume")
+    if low in ("next", "next song"):
+        return Intent("next")
+    if low in ("previous", "prev", "previous song"):
+        return Intent("previous")
+    if low in ("stop", "quit", "stop rhythmbox", "quit rhythmbox"):
+        return Intent("quit")
+    if low.startswith("refresh"):
+        return Intent("refresh")
+
+    if low.startswith("shuffle "):
+        rest = cmd[len("shuffle "):].strip()
+        return _parse_shuffle(rest)
+
+    if low.startswith("play "):
+        rest = cmd[len("play "):].strip()
+        return _parse_play(rest)
+
+    # Unknown command: fall back to a closest-match "play".
+    return Intent("play", "closest", cmd)
+
+
+def _parse_shuffle(rest: str) -> Intent:
+    if " by " in rest:
+        left, artist = rest.rsplit(" by ", 1)
+        left = left.strip()
+        artist = artist.strip()
+        if left.lower().endswith(" album"):
+            album = left[: -len(" album")].strip()
+            return Intent("shuffle", "album_by_artist", album, artist)
+    return Intent("shuffle", "closest", rest)
+
+
+def _parse_play(rest: str) -> Intent:
+    if " by " in rest:
+        left, artist = rest.rsplit(" by ", 1)
+        left = left.strip()
+        artist = artist.strip()
+        low_left = left.lower()
+
+        if low_left.endswith(" album"):
+            album = left[: -len(" album")].strip()
+            return Intent("play", "album_by_artist", album, artist)
+        if low_left in _ARTIST_FILLERS:
+            return Intent("play", "artist", artist=artist)
+        return Intent("play", "song_by_artist", left, artist)
+
+    low_rest = rest.lower()
+    if low_rest.endswith(" playlist"):
+        name = rest[: -len(" playlist")].strip()
+        return Intent("play", "playlist", name)
+
+    return Intent("play", "closest", rest)

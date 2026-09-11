@@ -63,6 +63,19 @@ def parse(command: str) -> Intent:
         rest = cmd[len("play "):].strip()
         return _parse_play(rest)
 
+    # Visualization ("Doing Cool Things(tm)"): build and attach/remove a
+    # GStreamer tee element.  Checked before the generic "play X" fallback so
+    # "visualize goom" does not become a closest-match play.
+    if low in ("visualize", "visualization", "show visualization", "start visualization"):
+        return Intent("visualize")
+    if low.startswith("visualize "):
+        return Intent("visualize", query=cmd[len("visualize "):].strip())
+    if low in ("stop visualization", "remove visualization", "stop visualize", "remove visualize"):
+        return Intent("remove_tee")
+
+    if low in ("detect snowmix feeds", "snowmix feeds", "list snowmix feeds"):
+        return Intent("snowmix_feeds")
+
     # Unknown command: fall back to a closest-match "play".
     return Intent("play", "closest", cmd)
 

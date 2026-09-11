@@ -98,6 +98,33 @@ def test_shuffle_album_by_artist():
     )
 
 
+# --- visualization ("Doing Cool Things(tm)") --------------------------------
+
+def test_visualize_default():
+    assert_intent("visualize", "visualize")
+    assert_intent("visualization", "visualize")
+    assert_intent("show visualization", "visualize")
+    assert_intent("start visualization", "visualize")
+
+
+def test_visualize_named():
+    assert_intent("visualize goom", "visualize", query="goom")
+    assert_intent("visualize projectm", "visualize", query="projectm")
+
+
+def test_remove_visualization():
+    assert_intent("stop visualization", "remove_tee")
+    assert_intent("remove visualization", "remove_tee")
+    assert_intent("stop visualize", "remove_tee")
+    assert_intent("remove visualize", "remove_tee")
+
+
+def test_detect_snowmix_feeds():
+    assert_intent("detect snowmix feeds", "snowmix_feeds")
+    assert_intent("snowmix feeds", "snowmix_feeds")
+    assert_intent("list snowmix feeds", "snowmix_feeds")
+
+
 # --- edge cases -------------------------------------------------------------
 
 def test_by_split_uses_last_by():

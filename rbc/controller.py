@@ -49,6 +49,13 @@ class Controller:
             return self._resolve_play(intent)
         if action == "shuffle":
             return self._resolve_shuffle(intent)
+        if action == "visualize":
+            name = intent.query or "goom"
+            return Command("visualize", message=f"Visualization '{name}' ready")
+        if action == "remove_tee":
+            return Command("remove_tee", message="Removing visualization tee")
+        if action == "snowmix_feeds":
+            return Command("snowmix_feeds", message="Detecting Snowmix feeds")
         return Command("none", message=f"No match for '{intent.query}'")
 
     def _resolve_play(self, intent: Intent) -> Command:

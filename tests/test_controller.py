@@ -119,6 +119,30 @@ def test_resolve_transport(controller, text, verb):
     assert cmd.verb == verb
 
 
+# --- visualization ("Doing Cool Things(tm)") --------------------------------
+
+def test_resolve_visualize_default(controller):
+    cmd = controller.resolve(parse("visualize"))
+    assert cmd.verb == "visualize"
+    assert "goom" in cmd.message
+
+
+def test_resolve_visualize_named(controller):
+    cmd = controller.resolve(parse("visualize projectm"))
+    assert cmd.verb == "visualize"
+    assert "projectm" in cmd.message
+
+
+def test_resolve_remove_tee(controller):
+    cmd = controller.resolve(parse("stop visualization"))
+    assert cmd.verb == "remove_tee"
+
+
+def test_resolve_snowmix_feeds(controller):
+    cmd = controller.resolve(parse("detect snowmix feeds"))
+    assert cmd.verb == "snowmix_feeds"
+
+
 # --- no match ----------------------------------------------------------------
 
 def test_resolve_no_match(controller):

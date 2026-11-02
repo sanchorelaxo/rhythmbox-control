@@ -1,9 +1,25 @@
 ---
 name: rhythmbox-control
-description: Control Rhythmbox via rhythmbox-client and MPRIS D-Bus.
+description: "Use when controlling music playback in Rhythmbox."
+version: "1.1.0"
+category: "media"
+author: "sanchorelaxo"
+license: "MIT"
+metadata:
+  hermes:
+    tags: [rhythmbox, music, mpris, dbus, playback]
+    related_skills: [ffmpeg]
 ---
 
 # Rhythmbox control
+
+## When to Use
+
+Use when the user asks to play, queue, shuffle, pause, resume, skip, or inspect
+what is playing in Rhythmbox — whether they name an album, artist, genre,
+playlist, or song, or just say "play some music". Also use for visualization
+(`goom`) and Snowmix feed work that rides on Rhythmbox's GStreamer pipeline.
+If Rhythmbox is not running, start it first (see *Starting Rhythmbox*).
 
 Drive a running Rhythmbox (music player) programmatically. Two remote
 interfaces: the `rhythmbox-client` CLI (a thin wrapper over the
@@ -14,7 +30,43 @@ D-Bus service for building a navigable play set. A third capability, GStreamer
 tee elements ("Doing Cool Things(tm)"), is in-process only and is handled by
 emitting a Python-Console snippet (see below).
 
-## Transport (single operations)
+## Install layout (this machine)
+
+- Source repo + `rbc` package: `~/Documents/git/rhythmbox-control/` (git remote
+  `sanchorelaxo/rhythmbox-control`). This skill dir holds only `SKILL.md`; the
+  code stays in the repo so `git pull` updates it.
+- Launcher on PATH: `~/.local/bin/rbc` → sets `PYTHONPATH` and runs
+  `/usr/bin/python3 -m rbc`. Use `rbc "<command>"` from any directory; override
+  the repo with `RBC_REPO=/path`.
+- Tests: `cd ~/Documents/git/rhythmbox-control && /usr/bin/python3 -m pytest tests/ -q`
+  (121 tests; the live half needs Rhythmbox running and leaves it stopped with
+  its temp playlist removed).
+
+## Starting Rhythmbox (headless-friendly)
+
+`rhythmbox-client --check-running` exits 0 when a player is available, 2 when
+not. On this COSMIC/Wayland box the session variables are NOT inherited by tool
+shells, so launch with them explicitly (background):
+
+    env DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 \
+      GDK_BACKEND=wayland,x11 rhythmbox
+
+Then poll `--check-running` (~8-10s to come up) before issuing commands.
+`DISPLAY=:0` is dead here; `:1` is the live XWayland display.
+
+## Commands (rbc)
+
+    rbc "play Beirut Artifacts"     # album / artist / genre / playlist / song
+    rbc "play something by kate bush"
+    rbc "shuffle greatest hits"
+    rbc "pause" / "resume" / "next" / "previous" / "stop"
+    rbc "refresh"                   # nudge the file monitors
+    rbc "visualize goom"            # prints a Python-Console snippet
+
+A successful `play` prints e.g. `Playing 26 songs from album 'Artifacts'`
+and builds a static playlist named `rbc`, which is what makes `previous` work.
+
+## Transport (raw CLI)
 
     rhythmbox-client --pause       # pause if playing
     rhythmbox-client --play        # resume if paused (idempotent) or start
@@ -155,6 +207,9 @@ feed.
 - Locations in `rhythmdb.xml` are `file://` URIs, not filesystem paths, so
   `os.path.exists()` on them is always False. Decode first:
   `unquote(urlparse(uri).path)`.
+
+- Running the live test suite while the user is listening stops playback and
+  deletes the `rbc` playlist. Re-issue the `rbc "play ..."` command afterwards.
 
 ## Testing this class of work
 

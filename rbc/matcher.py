@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 
-from .library import Playlist, Song
+from .library import Playlist, Song, in_album_order, in_library_album_order
 
 MIN_SCORE = 0.5
 
@@ -67,14 +67,17 @@ def match_genre(query: str, songs: list[Song]) -> Match:
     hits = [s for s in songs if q in s.genre.lower()]
     if not hits:
         return _no_match(query)
-    return Match("genre", query, tuple(s.location for s in hits))
+    return Match("genre", query, tuple(s.location for s in in_library_album_order(hits)))
 
 
 def match_artist(query: str, songs: list[Song]) -> Match:
     name, score = _best_name(query, _group(songs, "artist").keys())
     if score < MIN_SCORE:
         return _no_match(query)
-    locs = tuple(s.location for s in _group(songs, "artist")[name])
+    locs = tuple(
+        s.location
+        for s in in_library_album_order(_group(songs, "artist")[name])
+    )
     return Match("artist", name, locs, score)
 
 
@@ -82,7 +85,9 @@ def match_album(query: str, songs: list[Song]) -> Match:
     name, score = _best_name(query, _group(songs, "album").keys())
     if score < MIN_SCORE:
         return _no_match(query)
-    locs = tuple(s.location for s in _group(songs, "album")[name])
+    locs = tuple(
+        s.location for s in in_album_order(_group(songs, "album")[name])
+    )
     return Match("album", name, locs, score)
 
 
@@ -166,5 +171,8 @@ def match_album_by_artist(album: str, artist: str, songs: list[Song]) -> Match:
     name, score = _best_name(album, [s.album for s in by_artist])
     if score < MIN_SCORE:
         return _no_match(album)
-    locs = tuple(s.location for s in by_artist if s.album == name)
+    locs = tuple(
+        s.location
+        for s in in_album_order([s for s in by_artist if s.album == name])
+    )
     return Match("album", name, locs, score)

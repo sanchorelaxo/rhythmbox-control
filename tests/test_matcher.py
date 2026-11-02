@@ -1,5 +1,7 @@
 """Tests for rbc.matcher — fuzzy resolution of queries to songs/playlists."""
 import os
+import re
+from urllib.parse import unquote
 
 import pytest
 
@@ -62,6 +64,59 @@ def test_match_album(songs):
     assert m.kind == "album"
     assert m.name == "New Energy"
     assert len(m.locations) == 2
+
+
+# --- album sets are returned in album order ----------------------------------
+#
+# rhythmdb.xml stores entries in insertion order, so the location tuple comes
+# out scrambled unless the matcher sorts it. Playback follows the tuple order,
+# so an unsorted album plays in the wrong sequence.
+
+ORDER_DB = os.path.join(FIXTURES, "rhythmdb_album_order.xml")
+
+
+@pytest.fixture(scope="module")
+def order_songs():
+    return load_songs(ORDER_DB)
+
+
+def _titles(match):
+    """Track titles recovered from the URI-encoded file names."""
+    names = []
+    for loc in match.locations:
+        name = unquote(loc.rsplit("/", 1)[-1])
+        name = re.sub(r"^(?:\d+-)?\d+[ .]*", "", name)
+        names.append(name.removesuffix(".flac"))
+    return names
+
+
+def test_match_album_orders_by_track_number(order_songs):
+    m = match_album("a study of losses", order_songs)
+    assert m.kind == "album"
+    assert _titles(m)[:3] == [
+        "Disappearances and Losses",
+        "Forest Encyclopedia",
+        "Mare Crisium",
+    ]
+
+
+def test_match_album_orders_disc_then_track(order_songs):
+    m = match_album("twin halves", order_songs)
+    assert _titles(m) == [
+        "First Disc Opener",
+        "First Disc Closer",
+        "Second Disc Opener",
+    ]
+
+
+def test_match_album_untagged_falls_back_to_filename(order_songs):
+    m = match_album("no tags", order_songs)
+    assert _titles(m) == ["First Untagged", "Second Untagged"]
+
+
+def test_match_album_reports_track_order_count_unaffected(order_songs):
+    m = match_album("a study of losses", order_songs)
+    assert len(m.locations) == 5
 
 
 def test_match_song(songs):

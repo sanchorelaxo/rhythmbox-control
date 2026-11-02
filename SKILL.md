@@ -66,6 +66,15 @@ Then poll `--check-running` (~8-10s to come up) before issuing commands.
 A successful `play` prints e.g. `Playing 26 songs from album 'Artifacts'`
 and builds a static playlist named `rbc`, which is what makes `previous` work.
 
+Album / artist / genre sets are returned in **album order** — disc number then
+track number from `rhythmdb.xml`, with untagged tracks (track-number 0) sorting
+last on their disc by file name. This matters because `rhythmdb.xml` stores
+entries in *import* order, not track order, so an unsorted set plays scrambled.
+The ordering lives in `rbc/library.py` (`album_order_key`, `in_album_order`,
+`in_library_album_order`) and is applied by the matchers; any new code path that
+builds a multi-song set must sort before handing locations to
+`Player.play()`, because playback follows tuple order exactly.
+
 ## Transport (raw CLI)
 
     rhythmbox-client --pause       # pause if playing
@@ -210,6 +219,11 @@ feed.
 
 - Running the live test suite while the user is listening stops playback and
   deletes the `rbc` playlist. Re-issue the `rbc "play ..."` command afterwards.
+
+- `rhythmdb.xml` entry order is import order, NOT album order, and `Song` has no
+  track position unless you parse it: `track-number` / `disc-number` must be
+  read explicitly (they are empty for untagged files, so `int("")` would raise —
+  cast via a `0` default). Never build a play set from raw `load_songs` output.
 
 ## Testing this class of work
 

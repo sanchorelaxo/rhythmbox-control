@@ -40,6 +40,33 @@ def test_song_rating_parsed(songs):
     assert baby.album == "Sixteen Oceans"
 
 
+# --- track / disc numbering --------------------------------------------------
+
+def test_song_track_number_parsed():
+    songs = load_songs(os.path.join(FIXTURES, "rhythmdb_album_order.xml"))
+    ghost = next(s for s in songs if s.title == "Ghost Train")
+    assert ghost.track_number == 13
+
+
+def test_song_disc_number_parsed():
+    songs = load_songs(os.path.join(FIXTURES, "rhythmdb_album_order.xml"))
+    opener = next(s for s in songs if s.title == "Second Disc Opener")
+    assert opener.disc_number == 2
+    assert opener.track_number == 1
+
+
+def test_song_missing_track_number_defaults_to_zero():
+    songs = load_songs(os.path.join(FIXTURES, "rhythmdb_album_order.xml"))
+    untagged = next(s for s in songs if s.title == "First Untagged")
+    assert untagged.track_number == 0
+    assert untagged.disc_number == 0
+
+
+def test_song_track_number_default_in_sample_fixture(songs):
+    # The sample fixture has no track-number tags at all.
+    assert all(s.track_number == 0 for s in songs)
+
+
 def test_load_playlists_static_locations(songs):
     pls = {p.name: p for p in load_playlists(PL, songs)}
     rock = pls["Rock Classics"]

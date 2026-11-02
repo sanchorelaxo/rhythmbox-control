@@ -18,6 +18,8 @@ class Song:
     rating: float = 0.0
     first_seen: int = 0
     last_seen: int = 0
+    track_number: int = 0
+    disc_number: int = 0
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,44 @@ def _entry_to_song(entry: ET.Element) -> Song:
         rating=num("rating", lambda s=None: float(s) if s else 0.0),
         first_seen=num("first-seen", lambda s=None: int(s) if s else 0),
         last_seen=num("last-seen", lambda s=None: int(s) if s else 0),
+        track_number=num("track-number", lambda s=None: int(s) if s else 0),
+        disc_number=num("disc-number", lambda s=None: int(s) if s else 0),
+    )
+
+
+# --- album ordering ----------------------------------------------------------
+#
+# rhythmdb.xml stores entries in the order they were imported, not in album
+# order, so any set built straight from ``load_songs`` comes out shuffled.
+# Playback follows list order, so sets must be sorted before being played.
+
+_UNKNOWN_TRACK = 10**6
+
+
+def album_order_key(song: Song) -> tuple[int, int, str]:
+    """Sort key placing ``song`` at its position in its album.
+
+    Disc number first, then track number.  Songs with no track number (0) sort
+    after the tagged tracks of the same disc and fall back to the file name,
+    which usually carries the numbering (``01. Foo.flac``).
+    """
+    return (
+        song.disc_number if song.disc_number > 0 else 1,
+        song.track_number if song.track_number > 0 else _UNKNOWN_TRACK,
+        song.location,
+    )
+
+
+def in_album_order(songs: list[Song]) -> list[Song]:
+    """Return one album's songs in disc/track order."""
+    return sorted(songs, key=album_order_key)
+
+
+def in_library_album_order(songs: list[Song]) -> list[Song]:
+    """Return songs spanning several albums as album A->Z, then in album order."""
+    return sorted(
+        songs,
+        key=lambda s: (s.album.strip().lower(), *album_order_key(s)),
     )
 
 

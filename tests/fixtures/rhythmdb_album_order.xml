@@ -1,0 +1,101 @@
+<?xml version="1.0" standalone="yes"?>
+<rhythmdb version="2.0">
+  <!-- Entries are deliberately stored in a scrambled order, mirroring how a
+       real rhythmdb.xml ends up after incremental imports: library order is
+       insertion order, NOT album track order. -->
+  <entry type="song">
+    <title>Ghost Train</title>
+    <genre>Indie</genre>
+    <artist>Beirut</artist>
+    <album>A Study of Losses</album>
+    <track-number>13</track-number>
+    <location>file:///home/rjodouin/Music/Beirut/A%20Study%20of%20Losses/13.%20Ghost%20Train.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>Disappearances and Losses</title>
+    <genre>Indie</genre>
+    <artist>Beirut</artist>
+    <album>A Study of Losses</album>
+    <track-number>1</track-number>
+    <location>file:///home/rjodouin/Music/Beirut/A%20Study%20of%20Losses/01.%20Disappearances%20and%20Losses.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>Tuanaki Atoll</title>
+    <genre>Indie</genre>
+    <artist>Beirut</artist>
+    <album>A Study of Losses</album>
+    <track-number>8</track-number>
+    <location>file:///home/rjodouin/Music/Beirut/A%20Study%20of%20Losses/08.%20Tuanaki%20Atoll.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>Forest Encyclopedia</title>
+    <genre>Indie</genre>
+    <artist>Beirut</artist>
+    <album>A Study of Losses</album>
+    <track-number>2</track-number>
+    <location>file:///home/rjodouin/Music/Beirut/A%20Study%20of%20Losses/02.%20Forest%20Encyclopedia.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>Mare Crisium</title>
+    <genre>Indie</genre>
+    <artist>Beirut</artist>
+    <album>A Study of Losses</album>
+    <track-number>5</track-number>
+    <location>file:///home/rjodouin/Music/Beirut/A%20Study%20of%20Losses/05.%20Mare%20Crisium.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <!-- Multi-disc album stored disc-major-scrambled: disc 2 track 1 appears
+       before disc 1 track 2. -->
+  <entry type="song">
+    <title>Second Disc Opener</title>
+    <genre>Indie</genre>
+    <artist>Multi Disc Band</artist>
+    <album>Twin Halves</album>
+    <disc-number>2</disc-number>
+    <track-number>1</track-number>
+    <location>file:///home/rjodouin/Music/Multi%20Disc%20Band/Twin%20Halves/2-01%20Second%20Disc%20Opener.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>First Disc Closer</title>
+    <genre>Indie</genre>
+    <artist>Multi Disc Band</artist>
+    <album>Twin Halves</album>
+    <disc-number>1</disc-number>
+    <track-number>2</track-number>
+    <location>file:///home/rjodouin/Music/Multi%20Disc%20Band/Twin%20Halves/1-02%20First%20Disc%20Closer.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>First Disc Opener</title>
+    <genre>Indie</genre>
+    <artist>Multi Disc Band</artist>
+    <album>Twin Halves</album>
+    <disc-number>1</disc-number>
+    <track-number>1</track-number>
+    <location>file:///home/rjodouin/Music/Multi%20Disc%20Band/Twin%20Halves/1-01%20First%20Disc%20Opener.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <!-- Untagged album: no track-number/disc-number, ordering can only come
+       from the file name. -->
+  <entry type="song">
+    <title>Second Untagged</title>
+    <genre>Indie</genre>
+    <artist>Untagged Artist</artist>
+    <album>No Tags</album>
+    <location>file:///home/rjodouin/Music/Untagged%20Artist/No%20Tags/02%20Second%20Untagged.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+  <entry type="song">
+    <title>First Untagged</title>
+    <genre>Indie</genre>
+    <artist>Untagged Artist</artist>
+    <album>No Tags</album>
+    <location>file:///home/rjodouin/Music/Untagged%20Artist/No%20Tags/01%20First%20Untagged.flac</location>
+    <media-type>audio/x-flac</media-type>
+  </entry>
+</rhythmdb>

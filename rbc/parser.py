@@ -17,7 +17,8 @@ class Intent:
 
     Attributes:
         action: transport action or one of ``play`` / ``shuffle`` / ``refresh`` /
-            ``nth`` (nth-track studio-album interleave).
+            ``nth`` (nth-track studio-album interleave) / ``live`` (live-recording
+            playlist).
         target: what ``query`` refers to (genre, artist, album, song, playlist,
             closest, song_by_artist, album_by_artist) or ``None`` for transport
             actions that carry no query.
@@ -64,6 +65,10 @@ def parse(command: str) -> Intent:
     if album_interleave is not None:
         return album_interleave
 
+    live_playlist = _parse_live_playlist(cmd)
+    if live_playlist is not None:
+        return live_playlist
+
     if low.startswith("shuffle "):
         rest = cmd[len("shuffle "):].strip()
         return _parse_shuffle(rest)
@@ -73,6 +78,9 @@ def parse(command: str) -> Intent:
         album_interleave = _parse_album_interleave(rest)
         if album_interleave is not None:
             return album_interleave
+        live_playlist = _parse_live_playlist(rest)
+        if live_playlist is not None:
+            return live_playlist
         return _parse_play(rest)
 
     # Visualization ("Doing Cool Things(tm)"): build and attach/remove a
@@ -107,6 +115,27 @@ def _parse_album_interleave(text: str) -> Intent | None:
     if not artist:
         return None
     return Intent("nth", "artist", artist, artist)
+
+
+_LIVE_PLAYLIST = re.compile(
+    r"^(?:an?\s+)?live\s+(?:(?:album|tracks?|songs|recordings|playlist)"
+    r"(?:\s+(?:playlist|for|by))?|(?:for|by))\s+(?P<artist>.+)$",
+    re.IGNORECASE,
+)
+
+
+def _parse_live_playlist(text: str) -> Intent | None:
+    """Parse "a live playlist for <artist>" and close variants."""
+    match = _LIVE_PLAYLIST.match(text.strip())
+    if not match:
+        return None
+    artist = match.group("artist").strip()
+    for linker in ("for ", "by "):
+        if artist.lower().startswith(linker):
+            artist = artist[len(linker):].strip()
+    if not artist:
+        return None
+    return Intent("live", "artist", artist, artist)
 
 
 def _parse_nth(rest: str) -> Intent:

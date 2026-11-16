@@ -5,7 +5,7 @@ import pytest
 
 from rbc.catalog import Album
 from rbc.controller import Command, Controller, run_command
-from rbc.library import load_playlists, load_songs
+from rbc.library import Song, load_playlists, load_songs
 from rbc.parser import Intent, parse
 from rbc.player import QUEUE_PLAYLIST
 
@@ -214,3 +214,30 @@ def test_resolve_nth_tracks_unknown_artist_is_no_match(controller):
     cmd = controller.resolve(parse("nth tracks Nobody"))
     assert cmd.verb == "none"
     assert "No studio-album catalog" in cmd.message
+
+
+# --- live playlist -----------------------------------------------------------
+
+def test_resolve_live_playlist_names_playlist_with_artist_suffix():
+    songs = [
+        Song(
+            title="Hunter (Live)",
+            artist="Björk",
+            album="Hunter CDX",
+            genre="",
+            location="/music/hunter-live.mp3",
+        )
+    ]
+    controller = Controller(songs, [], live_catalog={"Björk": ()})
+    cmd = controller.resolve(parse("play a live playlist for Björk"))
+    assert cmd.verb == "play"
+    assert cmd.shuffle is False
+    assert cmd.playlist == "rbc live Björk"
+    assert len(cmd.locations) == 1
+    assert "live songs" in cmd.message
+
+
+def test_resolve_live_playlist_without_live_material_is_no_match(controller):
+    cmd = controller.resolve(parse("live tracks Beirut"))
+    assert cmd.verb == "none"
+    assert "No live recordings" in cmd.message

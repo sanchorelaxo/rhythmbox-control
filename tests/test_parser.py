@@ -162,3 +162,30 @@ def test_parse_nth_tracks(text, artist):
     assert intent.action == "nth"
     assert intent.artist == artist
     assert intent.query == artist
+
+
+# --- live playlist -----------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "text,artist",
+    [
+        ("live tracks Björk", "Björk"),
+        ("live playlist for Four Tet", "Four Tet"),
+        ("play a live playlist for Björk", "Björk"),
+        ("play live tracks by Radiohead", "Radiohead"),
+        ("play live recordings for Beirut", "Beirut"),
+        ("live album playlist for Four Tet", "Four Tet"),
+    ],
+)
+def test_parse_live_playlist(text, artist):
+    intent = parse(text)
+    assert intent.action == "live"
+    assert intent.artist == artist
+    assert intent.query == artist
+
+
+def test_parse_live_song_title_is_not_hijacked():
+    intent = parse("play live forever by Oasis")
+    assert intent.action == "play"
+    assert intent.query == "live forever"
+    assert intent.artist == "Oasis"

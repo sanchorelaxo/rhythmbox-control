@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from .catalog import Album, load_catalog
 from .interleave import build as build_interleave
 from .library import Playlist, Song
+from .live import build as build_live, load_live_catalog
 from .matcher import (
     Match,
     match_album_by_artist,
@@ -44,10 +45,14 @@ class Controller:
         songs: list[Song],
         playlists: list[Playlist],
         catalog: dict[str, tuple[Album, ...]] | None = None,
+        live_catalog: dict[str, tuple[dict, ...]] | None = None,
     ):
         self.songs = songs
         self.playlists = playlists
         self.catalog = catalog if catalog is not None else load_catalog()
+        self.live_catalog = (
+            live_catalog if live_catalog is not None else load_live_catalog()
+        )
 
     def resolve(self, intent: Intent) -> Command:
         action = intent.action
@@ -62,6 +67,8 @@ class Controller:
             return self._resolve_shuffle(intent)
         if action == "nth":
             return self._resolve_nth(intent)
+        if action == "live":
+            return self._resolve_live(intent)
         if action == "visualize":
             name = intent.query or "goom"
             return Command("visualize", message=f"Visualization '{name}' ready")
@@ -94,6 +101,33 @@ class Controller:
         message = (
             f"Playing {len(mix.entries)} songs in '{name}' "
             f"(nth-track interleave of {len(mix.albums_used)} {mix.artist} albums)"
+        )
+        return Command(
+            "play",
+            mix.locations,
+            shuffle=False,
+            message=message,
+            playlist=name,
+            warnings=mix.missing,
+        )
+
+    def _resolve_live(self, intent: Intent) -> Command:
+        artist = (intent.artist or intent.query).strip()
+        try:
+            mix = build_live(self.songs, artist, self.live_catalog)
+        except ValueError as exc:
+            return Command("none", message=str(exc))
+        if not mix.songs:
+            return Command(
+                "none",
+                message=f"No live recordings for {mix.artist} in the library",
+            )
+        name = queue_playlist_name(f"live {mix.artist}")
+        release_count = len(mix.releases_used)
+        release_word = "release" if release_count == 1 else "releases"
+        message = (
+            f"Playing {len(mix.songs)} live songs in '{name}' "
+            f"({release_count} live {release_word} of {mix.artist})"
         )
         return Command(
             "play",

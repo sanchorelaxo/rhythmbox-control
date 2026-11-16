@@ -14,6 +14,8 @@ standalone Python package (`rbc`).
     nth tracks björk                   # track 1 of every studio album, then track 2, ...
     nth tracks of four tet             # same, artist is a parameter
     play an album interleave playlist for björk   # same command, long phrasing
+    live tracks björk                  # every live recording, playlist `rbc live björk`
+    play a live playlist for radiohead # same, long phrasing
     pause / resume / next / previous   # transport
     stop Rhythmbox                     # quit
     refresh Rhythmbox database         # nudge file monitors to pick up new playlists
@@ -37,6 +39,20 @@ Local songs are matched by artist, album, and title; disc 2+ is never used.
 Tracks missing from the library are reported and skipped, so a partial album
 still plays in the right pass order.
 
+## Live playlist
+
+    live tracks Björk
+    play a live playlist for Radiohead
+
+Builds a static playlist named `rbc live <artist>` holding every live
+recording of that artist found in the library. A song counts as live when its
+title or album title contains the word `live` (for example `Hunter (Live)`,
+`Live Box CD3 [Homogenic Live]`, `(Live In Copenhagen)`), or when it matches a
+researched live release in `rbc/data/live_albums.json` — that is how files with
+no album tag are still picked up: their title is matched against the live
+album's track list. Studio albums are never pulled in by title alone. Songs are
+played in library album order, not interleaved.
+
 ## Usage
 
 Requires a Rhythmbox instance running on the local session bus.
@@ -46,7 +62,8 @@ Requires a Rhythmbox instance running on the local session bus.
 ## Layout
 
     rbc/        parser, library, matcher, controller, player, catalog,
-                interleave, visualizer, cli; data/studio_albums.json
+                interleave, live, visualizer, cli; data/studio_albums.json,
+                data/live_albums.json
     tests/      unit suite (fast, delay=0) + live suite (@pytest.mark.live,
                 skipped unless Rhythmbox is running)
 

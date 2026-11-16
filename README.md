@@ -13,6 +13,7 @@ standalone Python package (`rbc`).
     shuffle greatest hits              # closest playlist/album match
     nth tracks björk                   # track 1 of every studio album, then track 2, ...
     nth tracks of four tet             # same, artist is a parameter
+    play an album interleave playlist for björk   # same command, long phrasing
     pause / resume / next / previous   # transport
     stop Rhythmbox                     # quit
     refresh Rhythmbox database         # nudge file monitors to pick up new playlists

@@ -152,6 +152,9 @@ def test_intent_is_dataclass():
         ("nth tracks of Four Tet", "Four Tet"),
         ("play nth tracks Beirut", "Beirut"),
         ("interleave Broken Social Scene", "Broken Social Scene"),
+        ("play an album interleave playlist for Björk", "Björk"),
+        ("an album interleave playlist for Four Tet", "Four Tet"),
+        ("album interleave playlist for Beirut", "Beirut"),
     ],
 )
 def test_parse_nth_tracks(text, artist):

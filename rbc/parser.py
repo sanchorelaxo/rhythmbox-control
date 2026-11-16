@@ -7,6 +7,7 @@ job of :mod:`rbc.matcher`, not the parser.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 
@@ -15,7 +16,8 @@ class Intent:
     """A parsed command.
 
     Attributes:
-        action: transport action or one of ``play`` / ``shuffle`` / ``refresh``.
+        action: transport action or one of ``play`` / ``shuffle`` / ``refresh`` /
+            ``nth`` (nth-track studio-album interleave).
         target: what ``query`` refers to (genre, artist, album, song, playlist,
             closest, song_by_artist, album_by_artist) or ``None`` for transport
             actions that carry no query.
@@ -58,12 +60,19 @@ def parse(command: str) -> Intent:
     if low.startswith(("nth track", "interleave ")):
         return _parse_nth(cmd)
 
+    album_interleave = _parse_album_interleave(cmd)
+    if album_interleave is not None:
+        return album_interleave
+
     if low.startswith("shuffle "):
         rest = cmd[len("shuffle "):].strip()
         return _parse_shuffle(rest)
 
     if low.startswith("play "):
         rest = cmd[len("play "):].strip()
+        album_interleave = _parse_album_interleave(rest)
+        if album_interleave is not None:
+            return album_interleave
         return _parse_play(rest)
 
     # Visualization ("Doing Cool Things(tm)"): build and attach/remove a
@@ -81,6 +90,23 @@ def parse(command: str) -> Intent:
 
     # Unknown command: fall back to a closest-match "play".
     return Intent("play", "closest", cmd)
+
+
+_ALBUM_INTERLEAVE = re.compile(
+    r"^(?:an?\s+)?(?:album\s+)?interleave(?:\s+playlist)?(?:\s+for)?\s+(?P<artist>.+)$",
+    re.IGNORECASE,
+)
+
+
+def _parse_album_interleave(text: str) -> Intent | None:
+    """Parse "an album interleave playlist for <artist>" and close variants."""
+    match = _ALBUM_INTERLEAVE.match(text.strip())
+    if not match:
+        return None
+    artist = match.group("artist").strip()
+    if not artist:
+        return None
+    return Intent("nth", "artist", artist, artist)
 
 
 def _parse_nth(rest: str) -> Intent:

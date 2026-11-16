@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .catalog import Album, load_catalog
+from .interleave import build as build_interleave
 from .library import Playlist, Song
 from .matcher import (
     Match,
@@ -14,6 +16,7 @@ from .matcher import (
     match_artist,
 )
 from .parser import Intent
+from .player import QUEUE_PLAYLIST, queue_playlist_name
 
 
 @dataclass(frozen=True)
@@ -29,14 +32,22 @@ class Command:
     locations: tuple[str, ...] = ()
     shuffle: bool = False
     message: str = ""
+    playlist: str = ""
+    warnings: tuple[str, ...] = ()
 
 
 class Controller:
     """Maps Intents to Commands using the loaded library and matcher."""
 
-    def __init__(self, songs: list[Song], playlists: list[Playlist]):
+    def __init__(
+        self,
+        songs: list[Song],
+        playlists: list[Playlist],
+        catalog: dict[str, tuple[Album, ...]] | None = None,
+    ):
         self.songs = songs
         self.playlists = playlists
+        self.catalog = catalog if catalog is not None else load_catalog()
 
     def resolve(self, intent: Intent) -> Command:
         action = intent.action
@@ -49,6 +60,8 @@ class Controller:
             return self._resolve_play(intent)
         if action == "shuffle":
             return self._resolve_shuffle(intent)
+        if action == "nth":
+            return self._resolve_nth(intent)
         if action == "visualize":
             name = intent.query or "goom"
             return Command("visualize", message=f"Visualization '{name}' ready")
@@ -65,6 +78,31 @@ class Controller:
     def _resolve_shuffle(self, intent: Intent) -> Command:
         match = self._match_for(intent)
         return self._build("shuffle", match, shuffle=True)
+
+    def _resolve_nth(self, intent: Intent) -> Command:
+        artist = (intent.artist or intent.query).strip()
+        try:
+            mix = build_interleave(self.songs, artist, self.catalog)
+        except ValueError as exc:
+            return Command("none", message=str(exc))
+        if not mix.entries:
+            return Command(
+                "none",
+                message=f"No library songs matched {mix.artist}'s studio albums",
+            )
+        name = queue_playlist_name(mix.artist)
+        message = (
+            f"Playing {len(mix.entries)} songs in '{name}' "
+            f"(nth-track interleave of {len(mix.albums_used)} {mix.artist} albums)"
+        )
+        return Command(
+            "play",
+            mix.locations,
+            shuffle=False,
+            message=message,
+            playlist=name,
+            warnings=mix.missing,
+        )
 
     def _match_for(self, intent: Intent) -> Match:
         target = intent.target
@@ -93,7 +131,11 @@ def run_command(command: Command, player) -> str:
     if command.verb == "none":
         return command.message
     if command.verb == "play" or command.verb == "shuffle":
-        player.play(command.locations, shuffle=command.shuffle)
+        player.play(
+            command.locations,
+            shuffle=command.shuffle,
+            name=command.playlist or QUEUE_PLAYLIST,
+        )
         return command.message
     method = getattr(player, command.verb, None)
     if method is None:

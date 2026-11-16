@@ -11,6 +11,8 @@ standalone Python package (`rbc`).
     play something by kate bush        # by artist
     play chill playlist                # by playlist
     shuffle greatest hits              # closest playlist/album match
+    nth tracks björk                   # track 1 of every studio album, then track 2, ...
+    nth tracks of four tet             # same, artist is a parameter
     pause / resume / next / previous   # transport
     stop Rhythmbox                     # quit
     refresh Rhythmbox database         # nudge file monitors to pick up new playlists
@@ -18,6 +20,21 @@ standalone Python package (`rbc`).
     stop visualization                 # remove the tee (prints remove snippet)
     detect snowmix feeds               # list Snowmix feed/mixer sockets
     rbc --sink shmsink --feed-socket <path> visualize   # feed viz into a Snowmix feed
+
+## Nth-track interleave
+
+    nth tracks Radiohead
+
+Builds a static playlist named `rbc <artist>` that plays track 1 of every
+studio album in release order, then track 2 of every album, and so on. Album
+canon and track lists come from researched Wikipedia data in
+`rbc/data/studio_albums.json` (original studio albums only: no re-issues,
+compilations, live albums, deluxe editions, or bonus discs). Radiohead's
+`Pablo Honey` is intentionally excluded.
+
+Local songs are matched by artist, album, and title; disc 2+ is never used.
+Tracks missing from the library are reported and skipped, so a partial album
+still plays in the right pass order.
 
 ## Usage
 
@@ -27,7 +44,8 @@ Requires a Rhythmbox instance running on the local session bus.
 
 ## Layout
 
-    rbc/        parser, library, matcher, controller, player, visualizer, cli
+    rbc/        parser, library, matcher, controller, player, catalog,
+                interleave, visualizer, cli; data/studio_albums.json
     tests/      unit suite (fast, delay=0) + live suite (@pytest.mark.live,
                 skipped unless Rhythmbox is running)
 

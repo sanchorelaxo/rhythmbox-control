@@ -55,6 +55,9 @@ def parse(command: str) -> Intent:
     if low.startswith("refresh"):
         return Intent("refresh")
 
+    if low.startswith(("nth track", "interleave ")):
+        return _parse_nth(cmd)
+
     if low.startswith("shuffle "):
         rest = cmd[len("shuffle "):].strip()
         return _parse_shuffle(rest)
@@ -80,6 +83,18 @@ def parse(command: str) -> Intent:
     return Intent("play", "closest", cmd)
 
 
+def _parse_nth(rest: str) -> Intent:
+    text = rest.strip()
+    low = text.lower()
+    if low.startswith("interleave "):
+        text = text[len("interleave "):].strip()
+    else:
+        text = text[len("nth track"):].lstrip("s").strip()
+    if text.lower().startswith("of "):
+        text = text[3:].strip()
+    return Intent("nth", "artist", text, text or None)
+
+
 def _parse_shuffle(rest: str) -> Intent:
     if " by " in rest:
         left, artist = rest.rsplit(" by ", 1)
@@ -92,6 +107,9 @@ def _parse_shuffle(rest: str) -> Intent:
 
 
 def _parse_play(rest: str) -> Intent:
+    if rest.lower().startswith(("nth track", "interleave ")):
+        return _parse_nth(rest)
+
     if " by " in rest:
         left, artist = rest.rsplit(" by ", 1)
         left = left.strip()

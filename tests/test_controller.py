@@ -3,9 +3,11 @@ import os
 
 import pytest
 
+from rbc.catalog import Album
 from rbc.controller import Command, Controller, run_command
 from rbc.library import load_playlists, load_songs
 from rbc.parser import Intent, parse
+from rbc.player import QUEUE_PLAYLIST
 
 from conftest import FIXTURES
 
@@ -24,8 +26,8 @@ class FakePlayer:
     def __init__(self):
         self.calls = []
 
-    def play(self, locations, shuffle=False):
-        self.calls.append(("play", locations, shuffle))
+    def play(self, locations, shuffle=False, name=QUEUE_PLAYLIST):
+        self.calls.append(("play", locations, shuffle, name))
         return "playing"
 
     def pause(self):
@@ -164,7 +166,7 @@ def test_run_command_shuffle_sets_shuffle(controller):
     player = FakePlayer()
     run_command(controller.resolve(parse("shuffle New Energy")), player)
     assert player.calls[0] == ("play", ("file:///home/rjodouin/Music/Four%20Tet/New%20Energy/Daughter.mp3",
-                                        "file:///home/rjodouin/Music/Four%20Tet/New%20Energy/You%20Are%20Loved.mp3"), True)
+                                        "file:///home/rjodouin/Music/Four%20Tet/New%20Energy/You%20Are%20Loved.mp3"), True, QUEUE_PLAYLIST)
 
 
 def test_run_command_pause(controller):
@@ -189,3 +191,26 @@ def test_run_command_no_match_skips_player(controller):
     player = FakePlayer()
     run_command(controller.resolve(parse("play zzzzzz")), player)
     assert player.calls == []
+
+
+# --- nth-track interleave ----------------------------------------------------
+
+def test_resolve_nth_tracks_names_playlist_with_artist_suffix():
+    songs = load_songs(DB)
+    controller = Controller(
+        songs,
+        [],
+        {"Four Tet": (Album("New Energy", ("Daughter", "You Are Loved")),)},
+    )
+    cmd = controller.resolve(parse("nth tracks Four Tet"))
+    assert cmd.verb == "play"
+    assert cmd.shuffle is False
+    assert cmd.playlist == "rbc Four Tet"
+    assert cmd.message.count("rbc Four Tet") == 1
+    assert len(cmd.locations) == 2
+
+
+def test_resolve_nth_tracks_unknown_artist_is_no_match(controller):
+    cmd = controller.resolve(parse("nth tracks Nobody"))
+    assert cmd.verb == "none"
+    assert "No studio-album catalog" in cmd.message

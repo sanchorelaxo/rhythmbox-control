@@ -5,6 +5,7 @@ Usage::
     rbc "play rock"
     rbc "play Feelin' Alright by Joe Cocker"
     rbc "shuffle New Energy album by Four Tet"
+    rbc "nth tracks Björk"
     rbc pause
 
 The library is re-read from ``rhythmdb.xml`` / ``playlists.xml`` on every run, so
@@ -80,6 +81,8 @@ def main(argv=None) -> int:
     message = run_command(resolved, player)
 
     print(message)
+    for warning in resolved.warnings:
+        print(f"  skipped: {warning}")
     return 0 if resolved.verb != "none" else 1
 
 

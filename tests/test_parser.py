@@ -1,4 +1,6 @@
 """Tests for rbc.parser — natural-language command -> Intent."""
+import pytest
+
 from rbc.parser import Intent, parse
 
 
@@ -138,3 +140,22 @@ def test_by_split_uses_last_by():
 def test_intent_is_dataclass():
     assert Intent("pause") == Intent("pause")
     assert Intent("play", "closest", "rock") == Intent("play", "closest", "rock")
+
+
+# --- nth-track interleave ----------------------------------------------------
+
+@pytest.mark.parametrize(
+    "text,artist",
+    [
+        ("nth tracks Björk", "Björk"),
+        ("nth track Beirut", "Beirut"),
+        ("nth tracks of Four Tet", "Four Tet"),
+        ("play nth tracks Beirut", "Beirut"),
+        ("interleave Broken Social Scene", "Broken Social Scene"),
+    ],
+)
+def test_parse_nth_tracks(text, artist):
+    intent = parse(text)
+    assert intent.action == "nth"
+    assert intent.artist == artist
+    assert intent.query == artist

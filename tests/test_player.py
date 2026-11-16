@@ -115,3 +115,15 @@ def test_cleanup_stops_and_removes_playlist(tmp_path):
         ["rhythmbox-client", "--stop"],
         dbus(PM_DEST, PM_PATH, PM_IFACE, "DeletePlaylist", QUEUE_PLAYLIST),
     ]
+
+
+def test_play_uses_custom_playlist_name(tmp_path):
+    player, runner = make_player(tmp_path, outputs={"GetPlaylists": GET_PLAYLISTS})
+    player.play(["file:///a.mp3"], shuffle=False, name="rbc Radiohead")
+
+    pm = lambda m, *a: dbus(PM_DEST, PM_PATH, PM_IFACE, m, *a)
+    methods = [c[c.index("--method") + 1] for c in runner.calls if "--method" in c]
+    assert f"{PM_IFACE}.DeletePlaylist" in methods
+    assert f"{PM_IFACE}.CreatePlaylist" in methods
+    assert pm("CreatePlaylist", "rbc Radiohead") in runner.calls
+    assert pm("AddToPlaylist", "rbc Radiohead", "file:///a.mp3") in runner.calls

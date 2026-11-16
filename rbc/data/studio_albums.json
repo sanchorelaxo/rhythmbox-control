@@ -1,0 +1,694 @@
+{
+ "Radiohead": [
+  {
+   "title": "The Bends",
+   "tracks": [
+    "Planet Telex",
+    "The Bends",
+    "High and Dry",
+    "Fake Plastic Trees",
+    "Bones",
+    "(Nice Dream)",
+    "Just",
+    "My Iron Lung",
+    "Bullet Proof... I Wish I Was",
+    "Black Star",
+    "Sulk",
+    "Street Spirit (Fade Out)"
+   ]
+  },
+  {
+   "title": "OK Computer",
+   "tracks": [
+    "Airbag",
+    "Paranoid Android",
+    "Subterranean Homesick Alien",
+    "Exit Music (For a Film)",
+    "Let Down",
+    "Karma Police",
+    "Fitter Happier",
+    "Electioneering",
+    "Climbing Up the Walls",
+    "No Surprises",
+    "Lucky",
+    "The Tourist"
+   ]
+  },
+  {
+   "title": "Kid A",
+   "tracks": [
+    "Everything in Its Right Place",
+    "Kid A",
+    "The National Anthem",
+    "How to Disappear Completely",
+    "Treefingers",
+    "Optimistic",
+    "In Limbo",
+    "Idioteque",
+    "Morning Bell",
+    "Motion Picture Soundtrack"
+   ]
+  },
+  {
+   "title": "Amnesiac",
+   "tracks": [
+    "Packt Like Sardines in a Crushd Tin Box",
+    "Pyramid Song",
+    "Pulk/Pull Revolving Doors",
+    "You and Whose Army?",
+    "I Might Be Wrong",
+    "Knives Out",
+    "Morning Bell/Amnesiac",
+    "Dollars and Cents",
+    "Hunting Bears",
+    "Like Spinning Plates",
+    "Life in a Glasshouse"
+   ]
+  },
+  {
+   "title": "Hail to the Thief",
+   "tracks": [
+    "2 + 2 = 5",
+    "Sit Down. Stand Up.",
+    "Sail to the Moon.",
+    "Backdrifts.",
+    "Go to Sleep.",
+    "Where I End and You Begin.",
+    "We Suck Young Blood.",
+    "The Gloaming.",
+    "There, There.",
+    "I Will.",
+    "A Punchup at a Wedding.",
+    "Myxomatosis.",
+    "Scatterbrain.",
+    "A Wolf at the Door."
+   ]
+  },
+  {
+   "title": "In Rainbows",
+   "tracks": [
+    "15 Step",
+    "Bodysnatchers",
+    "Nude",
+    "Weird Fishes / Arpeggi",
+    "All I Need",
+    "Faust Arp",
+    "Reckoner",
+    "House of Cards",
+    "Jigsaw Falling into Place",
+    "Videotape"
+   ]
+  },
+  {
+   "title": "The King of Limbs",
+   "tracks": [
+    "Bloom",
+    "Morning Mr Magpie",
+    "Little by Little",
+    "Feral",
+    "Lotus Flower",
+    "Codex",
+    "Give Up the Ghost",
+    "Separator"
+   ]
+  },
+  {
+   "title": "A Moon Shaped Pool",
+   "tracks": [
+    "Burn the Witch",
+    "Daydreaming",
+    "Decks Dark",
+    "Desert Island Disk",
+    "Ful Stop",
+    "Glass Eyes",
+    "Identikit",
+    "The Numbers",
+    "Present Tense",
+    "Tinker Tailor Soldier Sailor Rich Man Poor Man Beggar Man Thief",
+    "True Love Waits"
+   ]
+  }
+ ],
+ "Beirut": [
+  {
+   "title": "Gulag Orkestar",
+   "tracks": [
+    "The Gulag Orkestar",
+    "Prenzlauerberg",
+    "Brandenburg",
+    "Postcards from Italy",
+    "Mount Wroclai (Idle Days)",
+    "Rhineland (Heartland)",
+    "Scenic World",
+    "Bratislava",
+    "The Bunker",
+    "The Canals of Our City",
+    "After the Curtain"
+   ]
+  },
+  {
+   "title": "The Flying Club Cup",
+   "tracks": [
+    "A Call to Arms",
+    "Nantes",
+    "A Sunday Smile",
+    "Guyamas Sonora",
+    "La Banlieue",
+    "Cliquot",
+    "The Penalty",
+    "Forks and Knives (La Fête)",
+    "In the Mausoleum",
+    "Un Dernier Verre (Pour la Route)",
+    "Cherbourg",
+    "St. Apollonia",
+    "The Flying Club Cup"
+   ]
+  },
+  {
+   "title": "The Rip Tide",
+   "tracks": [
+    "A Candle's Fire",
+    "Santa Fe",
+    "East Harlem",
+    "Goshen",
+    "Payne's Bay",
+    "The Rip Tide",
+    "Vagabond",
+    "The Peacock",
+    "Port of Call"
+   ]
+  },
+  {
+   "title": "No No No",
+   "tracks": [
+    "Gibraltar",
+    "No No No",
+    "At Once",
+    "August Holland",
+    "As Needed",
+    "Perth",
+    "Pacheco",
+    "Fener",
+    "So Allowed"
+   ]
+  },
+  {
+   "title": "Gallipoli",
+   "tracks": [
+    "When I Die",
+    "Gallipoli",
+    "Varieties of Exile",
+    "On Mainau Island",
+    "I Giardini",
+    "Gauze für Zah",
+    "Corfu",
+    "Landslide",
+    "Family Curse",
+    "Light in the Atoll",
+    "We Never Lived Here",
+    "Fin"
+   ]
+  },
+  {
+   "title": "Hadsel",
+   "tracks": [
+    "Hadsel",
+    "Arctic Forest",
+    "Baion",
+    "So Many Plans",
+    "Melbu",
+    "Stokmarknes",
+    "Island Life",
+    "Spillhaugen",
+    "January 18th",
+    "Süddeutsches Ton-Bild-Studio",
+    "The Tern",
+    "Regulatory"
+   ]
+  },
+  {
+   "title": "A Study of Losses",
+   "tracks": [
+    "Disappearances and Losses",
+    "Forest Encyclopedia",
+    "Oceanus Procellarum",
+    "Villa Sacchetti",
+    "Mare Crisium",
+    "Garbo's Face",
+    "Mare Imbrium",
+    "Tuanaki Atoll",
+    "Mare Serenitatis",
+    "Guericke's Unicorn",
+    "Mare Humorum",
+    "Sappho's Poems",
+    "Ghost Train",
+    "Caspian Tiger",
+    "Mani's 7 Books",
+    "Moon Voyager",
+    "Mare Nectaris",
+    "Mare Tranquillitatis"
+   ]
+  }
+ ],
+ "Broken Social Scene": [
+  {
+   "title": "Feel Good Lost",
+   "tracks": [
+    "I Slept with Bonhomme at the CBC",
+    "Guilty Cubicles",
+    "Love and Mathematics",
+    "Passport Radio",
+    "Alive in 85",
+    "Prison Province",
+    "Blues for Uncle Gibb",
+    "Stomach Song",
+    "Mossbraker",
+    "Feel Good Lost",
+    "Last Place",
+    "Cranley's Gonna Make It"
+   ]
+  },
+  {
+   "title": "You Forgot It in People",
+   "tracks": [
+    "Capture the Flag",
+    "KC Accidental",
+    "Stars and Sons",
+    "Almost Crimes (Radio Kills Remix)",
+    "Looks Just Like the Sun",
+    "Pacific Theme",
+    "Anthems for a Seventeen Year-Old Girl",
+    "Cause = Time",
+    "Late Nineties Bedroom Rock for the Missionaries",
+    "Shampoo Suicide",
+    "Lover's Spit",
+    "I'm Still Your Fag",
+    "Pitter Patter Goes My Heart"
+   ]
+  },
+  {
+   "title": "Broken Social Scene",
+   "tracks": [
+    "Our Faces Split the Coast in Half",
+    "Ibi Dreams of Pavement (A Better Day)",
+    "7/4 (Shoreline)",
+    "Finish Your Collapse and Stay for Breakfast",
+    "Major Label Debut",
+    "Fire Eye'd Boy",
+    "Windsurfing Nation",
+    "Swimmers",
+    "Hotel",
+    "Handjobs for the Holidays",
+    "Superconnected",
+    "Bandwitch",
+    "Tremoloa Debut",
+    "It's All Gonna Break"
+   ]
+  },
+  {
+   "title": "Forgiveness Rock Record",
+   "tracks": [
+    "World Sick",
+    "Chase Scene",
+    "Texico Bitches",
+    "Forced to Love",
+    "All to All",
+    "Art House Director",
+    "Highway Slipper Jam",
+    "Ungrateful Little Father",
+    "Meet Me in the Basement",
+    "Sentimental X's",
+    "Sweetest Kill",
+    "Romance to the Grave",
+    "Water in Hell",
+    "Me and My Hand"
+   ]
+  },
+  {
+   "title": "Hug of Thunder",
+   "tracks": [
+    "Sol Luna",
+    "Halfway Home",
+    "Protest Song",
+    "Skyline",
+    "Stay Happy",
+    "Vanity Pail Kids",
+    "Hug of Thunder",
+    "Towers and Masons",
+    "Victim Lover",
+    "Please Take Me with You",
+    "Gonna Get Better",
+    "Mouth Guards of the Apocalypse"
+   ]
+  }
+ ],
+ "Björk": [
+  {
+   "title": "Debut",
+   "tracks": [
+    "Human Behaviour",
+    "Crying",
+    "Venus as a Boy",
+    "There's More to Life Than This",
+    "Like Someone in Love",
+    "Big Time Sensuality",
+    "One Day",
+    "Aeroplane",
+    "Come to Me",
+    "Violently Happy",
+    "The Anchor Song"
+   ]
+  },
+  {
+   "title": "Post",
+   "tracks": [
+    "Army of Me",
+    "Hyperballad",
+    "The Modern Things",
+    "It's Oh So Quiet",
+    "Enjoy",
+    "You've Been Flirting Again",
+    "Isobel",
+    "Possibly Maybe",
+    "I Miss You",
+    "Cover Me",
+    "Headphones"
+   ]
+  },
+  {
+   "title": "Homogenic",
+   "tracks": [
+    "Hunter",
+    "Jóga",
+    "Unravel",
+    "Bachelorette",
+    "All Neon Like",
+    "5 Years",
+    "Immature",
+    "Alarm Call",
+    "Pluto",
+    "All Is Full of Love"
+   ]
+  },
+  {
+   "title": "Vespertine",
+   "tracks": [
+    "Hidden Place",
+    "Cocoon",
+    "It's Not up to You",
+    "Undo",
+    "Pagan Poetry",
+    "Frosti",
+    "Aurora",
+    "An Echo, a Stain",
+    "Sun in My Mouth",
+    "Heirloom",
+    "Harm of Will",
+    "Unison"
+   ]
+  },
+  {
+   "title": "Medúlla",
+   "tracks": [
+    "Pleasure Is All Mine",
+    "Show Me Forgiveness",
+    "Where Is the Line",
+    "Vökuró",
+    "Öll Birtan",
+    "Who Is It (Carry My Joy on the Left, Carry My Pain on the Right)",
+    "Submarine",
+    "Desired Constellation",
+    "Oceania",
+    "Sonnets / Unrealities XI",
+    "Ancestors",
+    "Mouth's Cradle",
+    "Miðvikudags",
+    "Triumph of a Heart"
+   ]
+  },
+  {
+   "title": "Volta",
+   "tracks": [
+    "Earth Intruders",
+    "Wanderlust",
+    "The Dull Flame of Desire",
+    "Innocence",
+    "I See Who You Are",
+    "Vertebræ by Vertebræ",
+    "Pneumonia",
+    "Hope",
+    "Declare Independence",
+    "My Juvenile"
+   ]
+  },
+  {
+   "title": "Biophilia",
+   "tracks": [
+    "Moon",
+    "Thunderbolt",
+    "Crystalline",
+    "Cosmogony",
+    "Dark Matter",
+    "Hollow",
+    "Virus",
+    "Sacrifice",
+    "Mutual Core",
+    "Solstice"
+   ]
+  },
+  {
+   "title": "Vulnicura",
+   "tracks": [
+    "Stonemilker",
+    "Lionsong",
+    "History of Touches",
+    "Black Lake",
+    "Family",
+    "Notget",
+    "Atom Dance",
+    "Mouth Mantra",
+    "Quicksand"
+   ]
+  },
+  {
+   "title": "Utopia",
+   "tracks": [
+    "Arisen My Senses",
+    "Blissing Me",
+    "The Gate",
+    "Utopia",
+    "Body Memory",
+    "Features Creatures",
+    "Courtship",
+    "Losss",
+    "Sue Me",
+    "Tabula Rasa",
+    "Claimstaker",
+    "Paradisia",
+    "Saint",
+    "Future Forever"
+   ]
+  },
+  {
+   "title": "Fossora",
+   "tracks": [
+    "Atopos",
+    "Ovule",
+    "Mycelia",
+    "Sorrowful Soil",
+    "Ancestress",
+    "Fagurt Er í Fjörðum",
+    "Victimhood",
+    "Allow",
+    "Fungal City",
+    "Trölla-Gabba",
+    "Freefall",
+    "Fossora",
+    "Her Mother's House"
+   ]
+  }
+ ],
+ "Four Tet": [
+  {
+   "title": "Dialogue",
+   "tracks": [
+    "The Space of Two Weeks",
+    "Chiron",
+    "Alambradas",
+    "3.3 Degrees from the Pole",
+    "Misnomer",
+    "Liquefaction",
+    "She Scanned",
+    "Calamine",
+    "The Butterfly Effect",
+    "Aying",
+    "Fume",
+    "Charm"
+   ]
+  },
+  {
+   "title": "Pause",
+   "tracks": [
+    "Glue of the World",
+    "Twenty Three",
+    "Harmony One",
+    "Parks",
+    "Leila Came Round and We Watched a Video",
+    "Untangle",
+    "Everything Is Alright",
+    "No More Mosquitoes",
+    "Tangle",
+    "You Could Ruin My Day",
+    "Hilarious Movie of the 90's"
+   ]
+  },
+  {
+   "title": "Rounds",
+   "tracks": [
+    "Hands",
+    "She Moves She",
+    "First Thing",
+    "My Angel Rocks Back and Forth",
+    "Spirit Fingers",
+    "Unspoken",
+    "Chia",
+    "As Serious as Your Life",
+    "And They All Look Broken Hearted",
+    "Slow Jam"
+   ]
+  },
+  {
+   "title": "Everything Ecstatic",
+   "tracks": [
+    "A Joy",
+    "Smile Around the Face",
+    "Fuji Check",
+    "Sun Drums and Soil",
+    "Clouding",
+    "And Then Patterns",
+    "High Fives",
+    "Turtle Turtle Up",
+    "Sleep, Eat Food, Have Visions",
+    "You Were There with Me"
+   ]
+  },
+  {
+   "title": "There Is Love in You",
+   "tracks": [
+    "Angel Echoes",
+    "Love Cry",
+    "Circling",
+    "Pablo's Heart",
+    "Sing",
+    "This Unfolds",
+    "Reversing",
+    "Plastic People",
+    "She Just Likes to Fight"
+   ]
+  },
+  {
+   "title": "Pink",
+   "tracks": [
+    "Locked",
+    "Lion",
+    "Jupiters",
+    "Ocoras",
+    "128 Harps",
+    "Pyramid",
+    "Peace for Earth",
+    "Pinnacles"
+   ]
+  },
+  {
+   "title": "Beautiful Rewind",
+   "tracks": [
+    "Gong",
+    "Parallel Jalebi",
+    "Our Navigation",
+    "Ba Teaches Yoga",
+    "Kool FM",
+    "Crush",
+    "Buchla",
+    "Aerial",
+    "Ever Never",
+    "Unicorn",
+    "Your Body Feels"
+   ]
+  },
+  {
+   "title": "Morning/Evening",
+   "tracks": [
+    "Morning Side",
+    "Evening Side"
+   ]
+  },
+  {
+   "title": "New Energy",
+   "tracks": [
+    "Alap",
+    "Two Thousand and Seventeen",
+    "LA Trance",
+    "Tremper",
+    "Lush",
+    "Scientists",
+    "Falls 2",
+    "You Are Loved",
+    "SW9 9SL",
+    "10 Midi",
+    "Memories",
+    "Daughter",
+    "Gentle Soul",
+    "Planet"
+   ]
+  },
+  {
+   "title": "Sixteen Oceans",
+   "tracks": [
+    "School",
+    "Baby",
+    "Harpsichord",
+    "Teenage Birdsong",
+    "Romantics",
+    "Love Salad",
+    "Insect Near Piha Beach",
+    "Hi Hello",
+    "ISTM",
+    "Something in the Sadness",
+    "1993 Band Practice",
+    "Green",
+    "Bubbles at Overlook 25th March 2019",
+    "4T Recordings",
+    "This Is for You",
+    "Mama Teaches Sanskrit"
+   ]
+  },
+  {
+   "title": "Parallel",
+   "tracks": [
+    "Parallel 1",
+    "Parallel 2",
+    "Parallel 3",
+    "Parallel 4",
+    "Parallel 5",
+    "Parallel 6",
+    "Parallel 7",
+    "Parallel 8",
+    "Parallel 9",
+    "Parallel 10"
+   ]
+  },
+  {
+   "title": "Three",
+   "tracks": [
+    "Loved",
+    "Gliding Through Everything",
+    "Storm Crystals",
+    "Daydream Repeat",
+    "Skater",
+    "31 Bloom",
+    "So Blue",
+    "Three Drums"
+   ]
+  }
+ ]
+}

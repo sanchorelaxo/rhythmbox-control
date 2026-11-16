@@ -48,6 +48,12 @@ MPRIS_PLAYLISTS_IFACE = "org.mpris.MediaPlayer2.Playlists"
 QUEUE_PLAYLIST = "rbc"
 
 
+def queue_playlist_name(suffix: str = "") -> str:
+    """Managed playlist name, optionally with an artist suffix."""
+    suffix = suffix.strip()
+    return f"{QUEUE_PLAYLIST} {suffix}" if suffix else QUEUE_PLAYLIST
+
+
 class Player:
     def __init__(self, runner=None, data_dir=DEFAULT_DATA_DIR, delay=0.0):
         self._run = runner or self._subprocess
@@ -103,19 +109,19 @@ class Player:
 
     # --- transport -----------------------------------------------------------
 
-    def play(self, locations, shuffle=False):
+    def play(self, locations, shuffle=False, name=QUEUE_PLAYLIST):
         self.set_shuffle(shuffle)
         self._sleep()
 
-        self._delete_playlist(QUEUE_PLAYLIST)
+        self._delete_playlist(name)
         self._sleep()
-        self._create_playlist(QUEUE_PLAYLIST)
+        self._create_playlist(name)
         self._sleep()
         for location in locations:
-            self._add_to_playlist(QUEUE_PLAYLIST, location)
+            self._add_to_playlist(name, location)
         self._sleep()
 
-        playlist_id = self._playlist_id(QUEUE_PLAYLIST)
+        playlist_id = self._playlist_id(name)
         self._activate_playlist(playlist_id)
         self._sleep()
 
@@ -143,7 +149,7 @@ class Player:
     def quit(self):
         self._run(["rhythmbox-client", "--quit"])
 
-    def cleanup(self):
+    def cleanup(self, name=QUEUE_PLAYLIST):
         """Stop playback and remove the managed playlist, leaving no state.
 
         Used by live tests (and any caller) that want to leave a running
@@ -152,7 +158,7 @@ class Player:
         """
         self._run(["rhythmbox-client", "--stop"])
         self._sleep()
-        self._delete_playlist(QUEUE_PLAYLIST)
+        self._delete_playlist(name)
 
     def refresh(self):
         for name in ("rhythmdb.xml", "playlists.xml"):

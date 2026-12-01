@@ -1,7 +1,7 @@
 ---
 name: rhythmbox-control
 description: "Use when controlling music playback in Rhythmbox."
-version: "1.1.0"
+version: "1.2.0"
 category: "media"
 author: "sanchorelaxo"
 license: "MIT"
@@ -20,6 +20,10 @@ what is playing in Rhythmbox — whether they name an album, artist, genre,
 playlist, or song, or just say "play some music". Also use for visualization
 (`goom`) and Snowmix feed work that rides on Rhythmbox's GStreamer pipeline.
 If Rhythmbox is not running, start it first (see *Starting Rhythmbox*).
+If it aborts on play with GStreamer-CRITICAL asserts and a
+`Rhythmbox:ERROR: ...: assertion failed` line, follow
+`references/crash-debugging.md` (Apport core extraction, upstream-fix lookup,
+patched deb rebuild) before blaming gstreamer packages.
 
 Drive a running Rhythmbox (music player) programmatically. Two remote
 interfaces: the `rhythmbox-client` CLI (a thin wrapper over the
@@ -39,8 +43,11 @@ emitting a Python-Console snippet (see below).
   `/usr/bin/python3 -m rbc`. Use `rbc "<command>"` from any directory; override
   the repo with `RBC_REPO=/path`.
 - Tests: `cd ~/Documents/git/rhythmbox-control && /usr/bin/python3 -m pytest tests/ -q`
-  (121 tests; the live half needs Rhythmbox running and leaves it stopped with
-  its temp playlist removed).
+  (unit suite + live half; the live half needs Rhythmbox running and leaves it
+  stopped with its temp playlist removed). Use the absolute `/usr/bin/python3`:
+  a bare `python3` in a tool shell may resolve to an interpreter without pytest.
+- After editing code, re-run the suite and then re-issue `rbc "play ..."` — the
+  live tests stop playback and delete the `rbc` playlist.
 
 ## Starting Rhythmbox (headless-friendly)
 
@@ -59,12 +66,37 @@ Then poll `--check-running` (~8-10s to come up) before issuing commands.
     rbc "play Beirut Artifacts"     # album / artist / genre / playlist / song
     rbc "play something by kate bush"
     rbc "shuffle greatest hits"
+    rbc "nth tracks Björk"          # track 1 of each studio album, then track 2, ...
+    rbc "nth tracks of Four Tet"    # artist is a parameter, not hardcoded
+    rbc "play an album interleave playlist for Björk"   # same, long phrasing
+    rbc "live tracks Björk"          # every live recording -> playlist `rbc live Björk`
+    rbc "play a live playlist for Radiohead"            # same, long phrasing
     rbc "pause" / "resume" / "next" / "previous" / "stop"
     rbc "refresh"                   # nudge the file monitors
     rbc "visualize goom"            # prints a Python-Console snippet
 
 A successful `play` prints e.g. `Playing 26 songs from album 'Artifacts'`
 and builds a static playlist named `rbc`, which is what makes `previous` work.
+An `nth tracks` run names its playlist `rbc <artist>` (e.g. `rbc Radiohead`),
+so several artist interleaves can coexist; only the most recent one is active.
+A `live tracks` run names its playlist `rbc live <artist>`.
+
+### Live playlist selection
+
+`rbc "live tracks <artist>"` collects, in library album order (not interleaved):
+
+1. songs whose title or album title contains the word `live`;
+2. songs on an album whose tag contains a researched live-release title
+   (`Debut Live` inside `Live Box CD1 [Debut Live]`), even when individual
+   titles have no `live` marker;
+3. files with no album tag whose title matches a track on a researched live
+   release in `rbc/data/live_albums.json` — this is the only way untagged live
+   files get picked up.
+
+Matching is strict for the untagged case: a title must *resemble* the canonical
+track (`Isobel (Portishead remix)` is not the live `Isobel`), and studio albums
+are never swept in by title alone. Beirut and Broken Social Scene have no
+official live albums, so their live playlists are empty by design.
 
 Album / artist / genre sets are returned in **album order** — disc number then
 track number from `rhythmdb.xml`, with untagged tracks (track-number 0) sorting
@@ -123,6 +155,46 @@ re-resolve). `ActivatePlaylist` starts playback at track 0 automatically; the
 trailing `--play` is a harmless "ensure playing". Set shuffle via
 `--shuffle`/`--no-shuffle` *before* activating so the play order is chosen up
 front.
+
+## Custom playlists (nth-track / album interleave)
+
+This is implemented as a first-class command:
+
+    rbc "nth tracks <artist>"        # or "nth tracks of <artist>" / "interleave <artist>"
+    rbc "play an album interleave playlist for <artist>"   # same command
+    rbc "live tracks <artist>"        # live recordings; also "play a live playlist for <artist>"
+
+It prints the count and the playlist name, plus `skipped:` lines for anything
+missing from the library, and builds the playlist `rbc <artist>` for the
+interleave or `rbc live <artist>` for the live playlist.
+
+- Catalog: `rbc/data/studio_albums.json` (researched from Wikipedia album
+  pages), loaded by `rbc/catalog.py`. Original studio albums only: no
+  re-issues, compilations, live albums, deluxe editions, or bonus discs.
+  Radiohead's `Pablo Honey` is deliberately absent (eight albums from
+  `The Bends` on).
+- Selection/reconciliation: `rbc/interleave.py`. Match artist and album
+  (tolerating a suffix such as `In Rainbows (mp3)`), disc 0/1 only, then title
+  (normalized ASCII, punctuation collapsed) with track number as fallback.
+  Missing tracks are reported and skipped, never substituted from another
+  album.
+- Order: `for n in 1..max_tracks: for album in release order:`, so playback
+  follows the tuple exactly and must NOT be re-sorted into album order.
+- If a whole album is absent, it is skipped with a `skipped: <album>: album not
+  in library` line; other albums still interleave correctly.
+
+Rules for extending the catalog:
+
+1. **Get the canonical track list from the web, not the library.** Local
+   `rhythmdb.xml` is full of reissues, bonus discs, deluxe editions and
+   duplicate rips, so it cannot define "the album".
+2. **Take disc 1 only** and ignore bonus/hidden tracks that are not part of the
+   original release; drive selection from the canonical list length.
+3. **Verify from `playlists.xml`**, listing count and first/last entries, not
+   from the script's printout.
+
+See `references/custom-playlists.md` for the matching/ordering recipe and a
+working skeleton.
 
 ## Refresh the database
 
@@ -189,6 +261,12 @@ feed.
 
 ## Pitfalls
 
+- `org.gnome.rhythmbox.player use-xfade-backend=false` is NOT a workaround for
+  a broken play on 3.4.9: the legacy `rb-player-gst` backend is dead there and
+  aborts with `impl_play: assertion 'mp->priv->playbin != NULL' failed`. Keep
+  the xfade/multi backend on and fix it with the post-3.4.9 upstream
+  multistream patches (see `references/crash-debugging.md`).
+
 - Commands are applied asynchronously over D-Bus and race when issued
   back-to-back. Sleep ~1.0s between sequenced operations and poll MPRIS
   `PlaybackStatus` with a timeout rather than reading once. The pause→resume
@@ -220,10 +298,21 @@ feed.
 - Running the live test suite while the user is listening stops playback and
   deletes the `rbc` playlist. Re-issue the `rbc "play ..."` command afterwards.
 
+- Canonical track lists must come from a discography source, never from
+  `rhythmdb.xml`: the library mixes original albums, reissues, bonus discs and
+  duplicate rips under similar album names, so "all tracks with this album tag"
+  is not the album. Derive positions from the canonical list and match the
+  local files to it.
+
 - `rhythmdb.xml` entry order is import order, NOT album order, and `Song` has no
   track position unless you parse it: `track-number` / `disc-number` must be
   read explicitly (they are empty for untagged files, so `int("")` would raise —
   cast via a `0` default). Never build a play set from raw `load_songs` output.
+
+- Adding a field to `Song` is a two-place edit: `_entry_to_song` (parse it) and
+  `_field_for` (smart-playlist query mapping). Miss the second and every
+  `equals`/`like` query on that property silently compares against `""` instead
+  of raising.
 
 ## Testing this class of work
 
@@ -238,6 +327,24 @@ with live "twin" tests that hit a running Rhythmbox:
   rather than asserting a single read.
 - Gate live tests with `rhythmbox-client --check-running` and skip when no
   player is available, so the suite stays green on machines without Rhythmbox.
+- Any test that asserts a *count* of locations cannot catch an ordering bug, and
+  `--print-playing` only ever shows the first track. Prove set order from the
+  playlist Rhythmbox persisted, which is exactly the playback order:
+
+      /usr/bin/python3 - <<'EOF'
+      import os, xml.etree.ElementTree as ET
+      from urllib.parse import unquote
+      root = ET.parse(os.path.expanduser('~/.local/share/rhythmbox/playlists.xml')).getroot()
+      for pl in root.findall('playlist'):
+          if pl.get('name') == 'rbc':
+              for i, el in enumerate(pl.findall('location'), 1):
+                  print(i, unquote(el.text).rsplit('/', 1)[-1])
+      EOF
+
+  Run the matcher against the real `rhythmdb.xml` (not a fixture) as well before
+  declaring an ordering fix done: fixtures are small and hand-made, so a sort
+  bug can be invisible in them but scramble a 20-track album.
+
 - The CLI *emits* Python (the Python-Console snippet) rather than executing it,
   so validate emitted code as output: `compile()` each snippet in a test
   (`attach_snippet`, `snowmix_attach_snippet`, `remove_snippet`). A stray
